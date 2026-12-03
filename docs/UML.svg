@@ -1,0 +1,176 @@
+<svg viewBox="0 0 1400 1000" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1400" height="1000" fill="#ffffff"/>
+
+  <!-- ================= Legend ================= -->
+  <text x="30" y="30" font-size="13" fill="#555">— — ▷ inheritance (extends)     ——— ◇ association / uses</text>
+
+  <!-- ================= Loan (abstract) ================= -->
+  <g>
+    <rect x="560" y="60" width="280" height="150" fill="#eef2ff" stroke="#3b3f8f" stroke-width="1.5"/>
+    <rect x="560" y="60" width="280" height="26" fill="#3b3f8f"/>
+    <text x="700" y="78" text-anchor="middle" font-size="14" fill="white" font-style="italic">«abstract» Loan</text>
+    <line x1="560" y1="86" x2="840" y2="86" stroke="#3b3f8f"/>
+    <text x="570" y="103" font-size="11">id, borrowerId, principalRM</text>
+    <text x="570" y="118" font-size="11">issuedOn, status : LoanStatus</text>
+    <line x1="560" y1="126" x2="840" y2="126" stroke="#3b3f8f"/>
+    <text x="570" y="142" font-size="11" font-style="italic">interestRate() : Double</text>
+    <text x="570" y="157" font-size="11" font-style="italic">describe() : String</text>
+    <text x="570" y="172" font-size="11" font-style="italic">withStatus(s) : Loan</text>
+    <text x="570" y="187" font-size="11">totalRepayableRM : Double</text>
+    <text x="570" y="202" font-size="11">«mixin» RiskAssessable.riskScore</text>
+  </g>
+
+  <!-- ================= Subclasses ================= -->
+  <g>
+    <rect x="330" y="330" width="200" height="110" fill="#f5fff5" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="330" y="330" width="200" height="24" fill="#2e7d32"/>
+    <text x="430" y="347" text-anchor="middle" font-size="13" fill="white">MicroLoan</text>
+    <line x1="330" y1="354" x2="530" y2="354" stroke="#2e7d32"/>
+    <text x="340" y="372" font-size="10">interestRate = 8%</text>
+    <text x="340" y="387" font-size="10">riskScore ∝ principal × 0.4</text>
+    <text x="340" y="402" font-size="10">baseline product</text>
+  </g>
+
+  <g>
+    <rect x="600" y="330" width="200" height="110" fill="#f5fff5" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="600" y="330" width="200" height="24" fill="#2e7d32"/>
+    <text x="700" y="347" text-anchor="middle" font-size="13" fill="white">GroupLoan</text>
+    <line x1="600" y1="354" x2="800" y2="354" stroke="#2e7d32"/>
+    <text x="610" y="372" font-size="10">interestRate = 5%</text>
+    <text x="610" y="387" font-size="10">riskScore ∝ principal × 0.2</text>
+    <text x="610" y="402" font-size="10">shared-liability discount</text>
+  </g>
+
+  <g>
+    <rect x="870" y="330" width="220" height="110" fill="#f5fff5" stroke="#2e7d32" stroke-width="1.5"/>
+    <rect x="870" y="330" width="220" height="24" fill="#2e7d32"/>
+    <text x="980" y="347" text-anchor="middle" font-size="13" fill="white">EmergencyLoan</text>
+    <line x1="870" y1="354" x2="1090" y2="354" stroke="#2e7d32"/>
+    <text x="880" y="372" font-size="10">interestRate = 12%</text>
+    <text x="880" y="387" font-size="10">riskScore = 0.3 + principal × 0.5</text>
+    <text x="880" y="402" font-size="10">fast-track, minimal vetting</text>
+  </g>
+
+  <!-- inheritance arrows (dashed line, hollow triangle marker pointing at Loan) -->
+  <line x1="430" y1="330" x2="615" y2="213" stroke="#2e7d32" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#umlInherit)"/>
+  <line x1="700" y1="330" x2="700" y2="213" stroke="#2e7d32" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#umlInherit)"/>
+  <line x1="980" y1="330" x2="795" y2="213" stroke="#2e7d32" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#umlInherit)"/>
+
+  <!-- ================= RiskAssessable trait ================= -->
+  <g>
+    <rect x="900" y="60" width="220" height="90" fill="#fff8e1" stroke="#8d6e00" stroke-width="1.5"/>
+    <rect x="900" y="60" width="220" height="24" fill="#8d6e00"/>
+    <text x="1010" y="77" text-anchor="middle" font-size="13" fill="white" font-style="italic">«trait» RiskAssessable</text>
+    <line x1="900" y1="84" x2="1120" y2="84" stroke="#8d6e00"/>
+    <text x="910" y="102" font-size="11" font-style="italic">riskScore : Double</text>
+    <text x="910" y="120" font-size="10" fill="#555">mixed into Loan</text>
+  </g>
+  <line x1="900" y1="105" x2="840" y2="105" stroke="#8d6e00" stroke-width="1.3" stroke-dasharray="3,3" marker-end="url(#mixinArrow)"/>
+
+  <!-- ================= Borrower ================= -->
+  <g>
+    <rect x="60" y="60" width="220" height="120" fill="#f0f7ff" stroke="#1565c0" stroke-width="1.5"/>
+    <rect x="60" y="60" width="220" height="24" fill="#1565c0"/>
+    <text x="170" y="77" text-anchor="middle" font-size="13" fill="white">Borrower</text>
+    <line x1="60" y1="84" x2="280" y2="84" stroke="#1565c0"/>
+    <text x="70" y="101" font-size="11">id, name : String</text>
+    <text x="70" y="116" font-size="11">monthlyIncomeRM : Double</text>
+    <text x="70" y="131" font-size="11">dependents : Int</text>
+    <line x1="60" y1="139" x2="280" y2="139" stroke="#1565c0"/>
+    <text x="70" y="156" font-size="10" fill="#555">override toString = name</text>
+    <text x="70" y="171" font-size="10" fill="#555">(ai-assisted: #6)</text>
+  </g>
+
+  <!-- Loan --> Borrower association (borrowerId) -->
+  <line x1="560" y1="130" x2="280" y2="120" stroke="#333" stroke-width="1.2"/>
+  <text x="400" y="112" font-size="10" fill="#333">borrowerId</text>
+
+  <!-- ================= Repayment ================= -->
+  <g>
+    <rect x="60" y="330" width="220" height="110" fill="#f0f7ff" stroke="#1565c0" stroke-width="1.5"/>
+    <rect x="60" y="330" width="220" height="24" fill="#1565c0"/>
+    <text x="170" y="347" text-anchor="middle" font-size="13" fill="white">Repayment</text>
+    <line x1="60" y1="354" x2="280" y2="354" stroke="#1565c0"/>
+    <text x="70" y="372" font-size="11">id, loanId : String</text>
+    <text x="70" y="387" font-size="11">amountRM : Double</text>
+    <text x="70" y="402" font-size="11">paidOn : LocalDate</text>
+  </g>
+  <line x1="330" y1="380" x2="280" y2="380" stroke="#333" stroke-width="1.2"/>
+  <text x="285" y="370" font-size="10" fill="#333">loanId</text>
+
+  <!-- ================= Repository[T] ================= -->
+  <g>
+    <rect x="330" y="560" width="300" height="140" fill="#f5eefc" stroke="#6a1b9a" stroke-width="1.5"/>
+    <rect x="330" y="560" width="300" height="26" fill="#6a1b9a"/>
+    <text x="480" y="578" text-anchor="middle" font-size="14" fill="white">Repository&lt;T : Identifiable&gt;</text>
+    <line x1="330" y1="586" x2="630" y2="586" stroke="#6a1b9a"/>
+    <text x="340" y="603" font-size="11">items : ObservableBuffer&lt;T&gt;</text>
+    <text x="340" y="618" font-size="11">csvPath : Option&lt;String&gt;</text>
+    <line x1="330" y1="626" x2="630" y2="626" stroke="#6a1b9a"/>
+    <text x="340" y="642" font-size="11">add / update / remove(item)</text>
+    <text x="340" y="657" font-size="11">findById(id), all : List&lt;T&gt;</text>
+    <text x="340" y="672" font-size="11">(using CsvPersistable&lt;T&gt;)</text>
+    <text x="340" y="687" font-size="10" fill="#555">generic — one class, 3 entity types</text>
+  </g>
+  <text x="490" y="550" font-size="11" fill="#6a1b9a" text-anchor="middle">used generically for T = Borrower, Loan, Repayment</text>
+
+  <!-- ================= CsvPersistable[T] ================= -->
+  <g>
+    <rect x="700" y="560" width="260" height="90" fill="#fff8e1" stroke="#8d6e00" stroke-width="1.5"/>
+    <rect x="700" y="560" width="260" height="24" fill="#8d6e00"/>
+    <text x="830" y="577" text-anchor="middle" font-size="13" fill="white" font-style="italic">«trait» CsvPersistable&lt;T&gt;</text>
+    <line x1="700" y1="584" x2="960" y2="584" stroke="#8d6e00"/>
+    <text x="710" y="601" font-size="10" font-style="italic">toCsvRow(item) : String</text>
+    <text x="710" y="616" font-size="10" font-style="italic">fromCsvRow(row) : Try&lt;T&gt;</text>
+    <text x="710" y="632" font-size="9" fill="#555">given instance per entity — CsvCodecs.scala</text>
+  </g>
+  <line x1="700" y1="605" x2="630" y2="605" stroke="#8d6e00" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#mixinArrow)"/>
+  <text x="640" y="598" font-size="9" fill="#8d6e00">using</text>
+
+  <!-- ================= LoanService ================= -->
+  <g>
+    <rect x="960" y="740" width="280" height="150" fill="#eef2ff" stroke="#3b3f8f" stroke-width="1.5"/>
+    <rect x="960" y="740" width="280" height="26" fill="#3b3f8f"/>
+    <text x="1100" y="758" text-anchor="middle" font-size="14" fill="white">LoanService</text>
+    <line x1="960" y1="766" x2="1240" y2="766" stroke="#3b3f8f"/>
+    <text x="970" y="783" font-size="11">borrowers, loans,</text>
+    <text x="970" y="798" font-size="11">repayments : Repository&lt;_&gt;</text>
+    <line x1="960" y1="806" x2="1240" y2="806" stroke="#3b3f8f"/>
+    <text x="970" y="822" font-size="11">registerBorrower(...) : Either</text>
+    <text x="970" y="837" font-size="11">disburseLoan(...) : Either</text>
+    <text x="970" y="852" font-size="11">recordRepayment(...) : Either</text>
+    <text x="970" y="867" font-size="10" fill="#555">validation via Either, never throws</text>
+  </g>
+  <line x1="960" y1="800" x2="630" y2="650" stroke="#3b3f8f" stroke-width="1.2" marker-end="url(#assocArrow)"/>
+  <text x="760" y="720" font-size="10" fill="#3b3f8f">◇ has 3</text>
+
+  <!-- ================= RiskCalculator ================= -->
+  <g>
+    <rect x="640" y="740" width="260" height="110" fill="#fff8e1" stroke="#8d6e00" stroke-width="1.5"/>
+    <rect x="640" y="740" width="260" height="24" fill="#8d6e00"/>
+    <text x="770" y="757" text-anchor="middle" font-size="13" fill="white">RiskCalculator</text>
+    <line x1="640" y1="764" x2="900" y2="764" stroke="#8d6e00"/>
+    <text x="650" y="781" font-size="10">rankByRisk&lt;T : RiskAssessable&gt;</text>
+    <text x="650" y="796" font-size="10">  (items : List&lt;T&gt;) : List&lt;T&gt;</text>
+    <text x="650" y="811" font-size="10">averageRisk&lt;T : RiskAssessable&gt;</text>
+    <text x="650" y="826" font-size="9" fill="#555">generic — reused for any risk-scored type</text>
+  </g>
+
+  <!-- ================= arrow marker defs ================= -->
+  <defs>
+    <marker id="umlInherit" markerWidth="16" markerHeight="16" refX="14" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 Z" fill="white" stroke="#2e7d32" stroke-width="1.3"/>
+    </marker>
+    <marker id="depArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#6a1b9a" stroke-width="1"/>
+    </marker>
+    <marker id="mixinArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#8d6e00" stroke-width="1"/>
+    </marker>
+    <marker id="assocArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#3b3f8f" stroke-width="1"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="970" font-size="11" fill="#777">Microfinance Loan Tracker — Class Diagram — PRG2104 Final Project (Project_22017826)</text>
+</svg>
